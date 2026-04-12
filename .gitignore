@@ -1,0 +1,48 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / editors
+.idea/
+.vscode/
+.fleet/
+*.iml
+.osp/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.dist
+!.env.sample
+
+# Dependencies
+vendor/
+
+# Logs / temp
+*.log
+*.tmp
+*.swp
+
+# PHP / tooling cache
+.phpunit.result.cache
+.phpunit.cache/
+.php-cs-fixer.cache
+.php-cs-fixer.dist.php.cache
+.phpstan.cache/
+.phpstan-cache/
+.rector.cache/
+.psalm/
+.deptrac.cache
+.infection/
+infection.log
+infection.json
+
+# Frontend
+node_modules/
+
+# Secrets
+*.key
+*.pem
+*.p12
