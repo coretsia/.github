@@ -1,0 +1,37 @@
+# Coretsia organization community-health repository.
+# Keep this policy minimal: Markdown/YAML/JSON/legal files only.
+
+* text=auto
+
+# Repo meta
+.editorconfig  text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# Community health files
+README.md          text eol=lf
+CODE_OF_CONDUCT.md text eol=lf
+CONTRIBUTING.md    text eol=lf
+SECURITY.md        text eol=lf
+SUPPORT.md         text eol=lf
+
+# Legal files
+LICENSE text eol=lf
+NOTICE  text eol=lf
+
+# Templates / config
+*.md   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+
+# Binary assets, if ever added
+*.png  -text
+*.jpg  -text
+*.jpeg -text
+*.gif  -text
+*.webp -text
+*.ico  -text
+*.pdf  -text
+*.zip  -text
