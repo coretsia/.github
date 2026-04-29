@@ -1,15 +1,15 @@
 <!--
-  Coretsia Framework (Monorepo)
-  
-  Project: Coretsia Framework (Monorepo)
+  Coretsia
+
+  Project: Coretsia organization profile
   Authors: Vladyslav Mudrichenko and contributors
   Copyright (c) 2026 Vladyslav Mudrichenko
-  
+
   SPDX-FileCopyrightText: 2026 Vladyslav Mudrichenko
   SPDX-License-Identifier: Apache-2.0
-  
+
   For contributors list, see git history.
-  See LICENSE and NOTICE in the project root for full license information.
+  See LICENSE and NOTICE in this repository for full license information.
 -->
 
 <div align="center">
@@ -90,14 +90,15 @@ Coretsia is designed around progressive capability growth. The goal is simple: s
 
 Coretsia is in **active development**.
 
-- **Phase 0 — implemented**
-- **Phase 1 — in progress**
+- **Prelude**: implemented
+- **Phase 0 — Spikes and prototypes**: implemented
+- **Phase 1 — Core**: active development
+- **Stable production release**: not available yet
 
-The current public repository reflects the implemented **Spikes and prototypes** baseline and the ongoing transition into the stabilized core.
+The current public repository reflects the implemented **spikes and prototypes** baseline and the ongoing transition into the stabilized core.
 
-Roadmap: https://github.com/coretsia/monorepo/blob/main/docs/roadmap/ROADMAP.md
-
-Website: https://coretsia.dev
+- [Roadmap](https://github.com/coretsia/monorepo/blob/main/docs/roadmap/ROADMAP.md)
+- [Website](https://coretsia.dev)
 
 ---
 
@@ -120,6 +121,9 @@ This gives you the monorepo baseline with workspace synchronization, hooks, and 
 - [Roadmap](https://github.com/coretsia/monorepo/blob/main/docs/roadmap/ROADMAP.md)
 - [Branding](https://github.com/coretsia/monorepo/blob/main/docs/architecture/BRANDING.md)
 - [Repository](https://github.com/coretsia/monorepo)
+- [Issues](https://github.com/coretsia/monorepo/issues)
+- [Pull requests](https://github.com/coretsia/monorepo/pulls)
+- [Code of Conduct](https://github.com/coretsia/.github/blob/main/CODE_OF_CONDUCT.md)
 
 ---
 
@@ -129,9 +133,10 @@ Coretsia is being built in the open and contributions are welcome.
 
 Start here:
 
-- Contribution guide: [https://github.com/coretsia/monorepo/blob/main/CONTRIBUTING.md](https://github.com/coretsia/monorepo/blob/main/CONTRIBUTING.md)
-- Security policy: [https://github.com/coretsia/monorepo/blob/main/SECURITY.md](https://github.com/coretsia/monorepo/blob/main/SECURITY.md)
-- Repository discussions: [https://github.com/coretsia/monorepo/discussions](https://github.com/coretsia/monorepo/discussions)
+- [Contribution guide](https://github.com/coretsia/monorepo/blob/main/CONTRIBUTING.md)
+- [Security policy](https://github.com/coretsia/monorepo/blob/main/SECURITY.md)
+- [Repository discussions](https://github.com/coretsia/monorepo/discussions)
+- [Code of Conduct](https://github.com/coretsia/.github/blob/main/CODE_OF_CONDUCT.md)
 
 ---
 
