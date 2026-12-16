@@ -17,14 +17,14 @@
 <picture>
   <source
     media="(prefers-color-scheme: dark)"
-    srcset="https://raw.githubusercontent.com/coretsia/monorepo/main/docs/assets/branding/lockup/coretsia-lockup-dark.svg"
+    srcset="https://raw.githubusercontent.com/coretsia/monorepo/main/docs/assets/branding/wordmark/coretsia-wordmark-dark.svg"
   >
   <source
     media="(prefers-color-scheme: light)"
-    srcset="https://raw.githubusercontent.com/coretsia/monorepo/main/docs/assets/branding/lockup/coretsia-lockup-light.svg"
+    srcset="https://raw.githubusercontent.com/coretsia/monorepo/main/docs/assets/branding/wordmark/coretsia-wordmark-light.svg"
   >
   <img
-    src="https://raw.githubusercontent.com/coretsia/monorepo/main/docs/assets/branding/lockup/coretsia-lockup-dark.svg"
+    src="https://raw.githubusercontent.com/coretsia/monorepo/main/docs/assets/branding/wordmark/coretsia-wordmark-light.svg"
     alt="Coretsia"
     width="820"
   >
@@ -49,10 +49,14 @@ Coretsia is an open-source deterministic PHP 8.4+ application framework built ar
 
 It is designed for applications that may begin with a small runtime surface and later add web, worker, asynchronous, integration, and operational capabilities while keeping the same application foundation.
 
+The current consumer entry point is [Coretsia Skeleton](https://github.com/coretsia/skeleton), a Composer-installable reference application providing Web and API targets on the same framework foundation.
+
 > [!WARNING]
 > **Coretsia is pre-release and is not production-ready.**
 >
-> The project is currently suitable for architecture review, framework development, and experimental evaluation. Stable Micro, Express, Hybrid, and Enterprise application releases are not available yet.
+> The `coretsia/skeleton` distribution provides a working Composer-installable reference application with Web and API targets. The first stable `micro` release is still in active development; Express and Hybrid releases and Enterprise extensions remain planned.
+>
+> Long-term backward-compatibility and stable-upgrade guarantees are not yet provided.
 
 ---
 
@@ -94,12 +98,12 @@ Enforcement covers dependency boundaries, package structure, runtime/tooling sep
 
 Coretsia defines four canonical framework modes:
 
-| Mode           | Capability profile                                                                |
-| -------------- | --------------------------------------------------------------------------------- |
-| **Micro**      | Minimal runtime surface for focused APIs, services, and lightweight CLI workloads |
-| **Express**    | Conventional HTTP/web capabilities, validation, persistence, and application IO   |
-| **Hybrid**     | Synchronous and asynchronous workloads, queues, events, and background processing |
-| **Enterprise** | Broader infrastructure, observability, governance, and operational requirements   |
+| Mode           | Capability profile                                                                                |
+|----------------|---------------------------------------------------------------------------------------------------|
+| **Micro**      | Minimal runtime surface for focused Web/API applications, services, and lightweight CLI workloads |
+| **Express**    | Conventional HTTP/web capabilities, validation, persistence, and application IO                   |
+| **Hybrid**     | Synchronous and asynchronous workloads, queues, events, and background processing                 |
+| **Enterprise** | Broader infrastructure, observability, governance, and operational requirements                   |
 
 Modes are capability profiles, not prescribed application architectures.
 
@@ -113,43 +117,107 @@ The application architecture remains an owner decision.
 
 Coretsia is in **active development**.
 
+The current codebase includes a working Composer-based Skeleton for Web and API applications, while the first stable Micro release is still being completed.
+
 Current capability tracks:
 
-- **Bootstrap & prototypes — implemented.** Repository foundations, package tooling, CI and architecture verification, deterministic tooling primitives, and initial CLI foundations are in place.
-- **Core — implemented.** Contracts, Foundation, Kernel, the baseline persistent Worker runtime, and their supporting composition and lifecycle infrastructure are implemented.
-- **Micro release track — active development.** Current work is focused on the remaining infrastructure required for the first complete `micro` application release.
+- **Bootstrap & architecture governance — implemented.** Managed Composer workspace, deterministic generators, package compliance, dependency-boundary enforcement, CI, and publishing-safety gates.
+- **Core runtime — implemented.** Contracts, Foundation, Kernel, deterministic module planning and artifacts, configuration composition, dependency synchronization, and shared Unit-of-Work lifecycle.
+- **HTTP application baseline — implemented.** Web/API entrypoints, PSR-15 middleware, routing and action dispatch, configurable CORS admission, bounded JSON parsing, target-configurable URL-encoded form parsing, canonical error responses, and classic PHP SAPI readiness.
+- **Worker runtime — implemented.** Supervised long-running processes, transport-neutral task-source orchestration, readiness and shutdown handling, recycling, generation fencing, and child-process bootstrap.
+- **Micro application release — active development.** Skeleton can be installed through Composer and exercised with Web and API targets; release hardening and remaining Micro work continue.
 - **Express — planned.**
 - **Hybrid — planned.**
 - **Enterprise extensions — planned.**
 
-Coretsia does not yet provide long-term backward compatibility guarantees, stable upgrade guarantees, or a mature third-party package ecosystem.
+The project does not yet provide long-term backward-compatibility guarantees, stable upgrade guarantees, or a mature third-party package ecosystem.
 
 ---
 
-## Public framework packages
+## Public package repositories
 
-Coretsia framework packages are developed in the monorepo and published through dedicated split repositories.
+Coretsia packages are developed in the monorepo and published through dedicated split repositories.
 
-Current public package repositories include:
+All framework packages follow one shared monorepo release train rather than independent package version streams.
 
-- [`coretsia/core-contracts`](https://github.com/coretsia/core-contracts) — public interfaces, ports, SPIs, and cross-package abstractions;
-- [`coretsia/core-dto-attribute`](https://github.com/coretsia/core-dto-attribute) — canonical DTO marker attribute;
-- [`coretsia/core-foundation`](https://github.com/coretsia/core-foundation) — shared runtime primitives and Foundation services;
-- [`coretsia/core-kernel`](https://github.com/coretsia/core-kernel) — boot, module planning, configuration, artifacts, Unit-of-Work lifecycle, and runtime safety;
-- [`coretsia/platform-worker`](https://github.com/coretsia/platform-worker) — long-running worker runtime, supervision, task-source execution, and process lifecycle safety.
+### Core
 
-Framework packages follow one shared release train rather than independent package version streams.
+- [`coretsia/core-contracts`](https://github.com/coretsia/core-contracts) — public interfaces, ports, SPIs, and cross-package abstractions.
+- [`coretsia/core-dto-attribute`](https://github.com/coretsia/core-dto-attribute) — canonical DTO marker attribute.
+- [`coretsia/core-foundation`](https://github.com/coretsia/core-foundation) — shared runtime primitives, dependency injection, and reset orchestration.
+- [`coretsia/core-kernel`](https://github.com/coretsia/core-kernel) — boot, module planning, configuration, artifacts, and Unit-of-Work lifecycle.
+
+### Platform
+
+- [`coretsia/platform-cli`](https://github.com/coretsia/platform-cli) — command discovery, Kernel operations, and deterministic CLI execution.
+- [`coretsia/platform-errors`](https://github.com/coretsia/platform-errors) — deterministic exception mapping and safe error normalization.
+- [`coretsia/platform-http`](https://github.com/coretsia/platform-http) — HTTP middleware pipeline and request lifecycle.
+- [`coretsia/platform-http-app`](https://github.com/coretsia/platform-http-app) — routing integration, middleware execution, and application action dispatch.
+- [`coretsia/platform-logging`](https://github.com/coretsia/platform-logging) — PSR-3 logging and structured output.
+- [`coretsia/platform-metrics`](https://github.com/coretsia/platform-metrics) — metrics runtime and deterministic label validation.
+- [`coretsia/platform-problem-details`](https://github.com/coretsia/platform-problem-details) — RFC 9457 HTTP Problem Details responses.
+- [`coretsia/platform-redaction`](https://github.com/coretsia/platform-redaction) — sensitive-data classification and redaction.
+- [`coretsia/platform-routing`](https://github.com/coretsia/platform-routing) — deterministic route compilation and artifact-backed matching.
+- [`coretsia/platform-tracing`](https://github.com/coretsia/platform-tracing) — W3C trace context propagation.
+- [`coretsia/platform-worker`](https://github.com/coretsia/platform-worker) — supervised long-running workers and process lifecycle safety.
+
+### Distributions
+
+- [`coretsia/framework`](https://github.com/coretsia/framework) — minimal Composer framework distribution with Kernel bootstrap.
+- [`coretsia/skeleton`](https://github.com/coretsia/skeleton) — Composer-installable application template with Web and API targets.
+
+### Development tooling
+
+- [`coretsia/devtools-internal-toolkit`](https://github.com/coretsia/devtools-internal-toolkit) — deterministic helpers for development and repository tooling.
 
 ---
 
 ## Evaluate Coretsia
 
-The current evaluation path is the framework monorepo.
+There are two ways to evaluate Coretsia: run the current consumer application or set up the framework monorepo for development.
 
 Requirements:
 
 - PHP 8.4 or later;
 - Composer 2.x.
+
+### Try the Skeleton application
+
+Create a new application:
+
+```bash
+composer create-project coretsia/skeleton my-site
+cd my-site
+```
+
+Install the runtime packages selected by application configuration:
+
+```bash
+php coretsia plan
+php coretsia review
+php coretsia apply
+```
+
+The initial Composer installation provides the Framework/Kernel bootstrap. DependencySync installs the remaining configured runtime package requirements.
+
+Prepare, start, and verify the application:
+
+| Target | Prepare                                 | Start                            | Smoke check                           |
+|--------|-----------------------------------------|----------------------------------|---------------------------------------|
+| Web    | `php coretsia workflow:run prepare-web` | `composer serve -- --target=web` | `composer smoke:http -- --target=web` |
+| API    | `php coretsia workflow:run prepare-api` | `composer serve -- --target=api` | `composer smoke:http -- --target=api` |
+
+Both targets use `http://127.0.0.1:8080/`.
+
+Run one server at a time. Execute the optional smoke check from another terminal while the server is running.
+
+The smoke check verifies only the `/_alive` readiness endpoint; it does not verify application-route dispatch.
+
+See the [Skeleton README](https://github.com/coretsia/skeleton) for the complete consumer installation and configuration workflow.
+
+### Develop the framework
+
+Clone the monorepo:
 
 ```bash
 git clone https://github.com/coretsia/monorepo.git
@@ -159,17 +227,18 @@ composer setup
 composer ci
 ```
 
-`composer setup` prepares the managed development workspace.
+- `composer setup` prepares the managed development workspace.
+- `composer ci` runs the canonical verification pipeline, including tests, architecture rules, deterministic tooling checks, and publishing safety gates.
 
-`composer ci` runs the canonical verification pipeline, including tests, architecture rules, deterministic tooling checks, and publishing safety gates.
-
-This is currently a framework-development and architecture-evaluation workflow, not an end-user application installation flow.
+This workflow is intended for framework contributors and architecture evaluation.
 
 ---
 
 ## Explore
 
 - [Monorepo](https://github.com/coretsia/monorepo)
+- [Framework distribution](https://github.com/coretsia/framework)
+- [Application Skeleton](https://github.com/coretsia/skeleton)
 - [Website](https://coretsia.dev)
 - [Roadmap](https://github.com/coretsia/monorepo/blob/main/docs/roadmap/ROADMAP.md)
 - [SSoT index](https://github.com/coretsia/monorepo/blob/main/docs/ssot/INDEX.md)
@@ -198,6 +267,7 @@ The project is not currently seeking production adoption claims or positioning a
 
 Start here:
 
+- [Developer onboarding](https://github.com/coretsia/monorepo/blob/main/docs/guides/onboarding.md)
 - [Contribution guide](https://github.com/coretsia/monorepo/blob/main/CONTRIBUTING.md)
 - [Security policy](https://github.com/coretsia/monorepo/blob/main/SECURITY.md)
 - [Repository discussions](https://github.com/coretsia/monorepo/discussions)
